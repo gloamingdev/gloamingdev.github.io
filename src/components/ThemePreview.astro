@@ -1,0 +1,80 @@
+---
+import { rustLines, themeCss, variants } from '../data/theme';
+import '../styles/theme-preview.css';
+
+const rustLogo = `${import.meta.env.BASE_URL}art/rust.svg`;
+---
+
+<style is:inline set:html={themeCss}></style>
+
+<theme-preview data-palette="dawn" style={`--rust-icon: url("${rustLogo}")`}>
+  <div class="editor-window">
+    <header class="editor-window__bar">
+      <h3><span class="editor-window__mark" aria-hidden="true"></span>Editor</h3>
+      <div class="appearance" role="group" aria-label="Appearance">
+        <button type="button" data-appearance="dark" aria-pressed="true">Dark</button>
+        <button type="button" data-appearance="light" aria-pressed="false">Light</button>
+      </div>
+    </header>
+
+    <div class="editor-window__body">
+      <div class="file-sidebar">
+        <div class="file-sidebar__folder"><span class="folder-icon" aria-hidden="true"></span>gloaming</div>
+        <div class="file-sidebar__files" role="group" aria-label="Gloaming Rust files">
+          {variants.map(({ id }) => (
+            <button type="button" data-variant={id} aria-pressed={id === 'dawn'}>
+              <span class="rust-icon" aria-hidden="true"></span>{id}.rs
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="editor-sample">
+        <div class="editor-sample__tab">
+          <span class="rust-icon" aria-hidden="true"></span><span data-current-file>dawn.rs</span>
+        </div>
+        <pre aria-label="Rust example"><code>{rustLines.map((tokens, index) => (
+          <span class="code-line"><span class="code-line__number" aria-hidden="true">{index + 1}</span><span class="code-line__source">{tokens.map(({ role, text }) => (
+            role
+              ? <span style={`color:var(--syntax-${role});font-weight:var(--weight-${role});font-style:var(--slant-${role});text-decoration:var(--decoration-${role})`}>{text}</span>
+              : text
+          ))}</span></span>
+        ))}</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <aside class="agent-window" aria-label="Simulated agent thread">
+    <header class="agent-window__bar"><span aria-hidden="true">✧</span> Agent</header>
+    <div class="agent-window__body">
+      <p class="agent-prompt">Review the highlighting in <code data-current-file>dawn.rs</code>.</p>
+      <ol class="agent-calls" aria-label="Simulated tool calls">
+        <li data-call data-state="done">
+          <span class="call-icon" aria-hidden="true"></span>
+          <span>Read <code data-current-file>dawn.rs</code></span>
+          <span data-call-status>Done</span>
+        </li>
+        <li data-call data-state="done">
+          <span class="call-icon" aria-hidden="true"></span>
+          <span>Read <code>palette.json</code></span>
+          <span data-call-status>Done</span>
+        </li>
+        <li data-call data-state="done">
+          <span class="call-icon" aria-hidden="true"></span>
+          <span>Run <code>cargo check</code></span>
+          <span data-call-status>Done</span>
+        </li>
+      </ol>
+      <p class="agent-status">
+        <span class="agent-spinner" aria-hidden="true"></span>
+        <span data-agent-status>Thinking…</span>
+      </p>
+    </div>
+  </aside>
+
+  <p class="sr-only" data-announcement aria-live="polite"></p>
+</theme-preview>
+
+<script>
+  import '../scripts/theme-preview';
+</script>

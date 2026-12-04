@@ -1,0 +1,88 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ThemePreview from '../components/ThemePreview.astro';
+import GitHubLink from '../components/GitHubLink.astro';
+import InstallIcons from '../components/InstallIcons.astro';
+import { gloamingTheme, products } from '../data/products';
+
+const base = import.meta.env.BASE_URL;
+const otherProducts = products.filter(({ slug }) => slug !== gloamingTheme.slug);
+---
+
+<SiteLayout title="Gloaming" description={gloamingTheme.description}>
+  <header class="masthead">
+    <div class="shell masthead__inner">
+      <a class="mark-link" href="#bridge" aria-label="Gloaming home"><span class="mark" aria-hidden="true"></span></a>
+      <GitHubLink />
+    </div>
+  </header>
+
+  <div class="journey">
+    <div class="journey-art" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 600px)" srcset={`${base}art/bridge-mobile.webp`} />
+        <source media="(max-width: 1180px)" srcset={`${base}art/bridge-medium.webp`} />
+        <img src={`${base}art/bridge.webp`} alt="" width="1672" height="941" fetchpriority="high" />
+      </picture>
+      <canvas class="journey-art__pixel-blur"></canvas>
+      <canvas class="journey-art__pixels"></canvas>
+      <div class="journey-art__lantern"></div>
+    </div>
+
+    <main id="main" tabindex="-1">
+      <section id="bridge" class="bridge" aria-labelledby="bridge-title">
+        <div class="shell bridge__body">
+          <h1 id="bridge-title">gloaming</h1>
+          <p>{gloamingTheme.description}</p>
+          <a class="button button--outline" href="#theme">Cross the bridge</a>
+        </div>
+        <a class="scroll-cue" href="#theme">
+          <span>Scroll to explore</span>
+          <span class="scroll-cue__arrow" aria-hidden="true"></span>
+        </a>
+      </section>
+
+      <section id="theme" class="theme-chapter" aria-labelledby="theme-title">
+        <div class="shell">
+          <h2 class="sr-only" id="theme-title">The theme</h2>
+          <ThemePreview />
+          <div class="theme-chapter__links">
+            <a href={`${base}products/${gloamingTheme.slug}/`}>About Gloaming Theme</a>
+            <a href="#install">Get the theme</a>
+          </div>
+        </div>
+      </section>
+      <section id="install" class="install-section" aria-labelledby="install-title">
+        <div class="shell install-section__layout">
+          <h2 id="install-title">Make it yours.</h2>
+          <InstallIcons ports={gloamingTheme.ports} />
+        </div>
+      </section>
+      {otherProducts.length > 0 && (
+        <section class="shell products-section" aria-labelledby="products-title">
+          <h2 id="products-title">More from Gloaming</h2>
+          <ul role="list">
+            {otherProducts.map((product) => (
+              <li>
+                <a href={`${base}products/${product.slug}/`}>{product.name}</a>
+                <p>{product.description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell site-footer__inner">
+        <span>gloaming</span>
+        <a href="https://github.com/dekirisu/vscode-rust-themes">Based on Dekirisu’s Rust Themes</a>
+        <a href="https://github.com/gloamingdev/palette">Palette source</a>
+      </div>
+    </footer>
+  </div>
+</SiteLayout>
+
+<script>
+  import '../scripts/journey';
+</script>

@@ -1,0 +1,29 @@
+---
+import type { AppPort } from '../data/products';
+
+interface Props {
+  ports: readonly AppPort[];
+}
+
+const { ports } = Astro.props;
+const iconBase = `${import.meta.env.BASE_URL}icons/`;
+---
+
+<ul class="install-icons" role="list" aria-label="Installation guides">
+  {ports.map(({ name, icon, installUrl }) => (
+    <li>
+      <a
+        href={installUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${name} installation guide`}
+        style={`--app-icon: url("${iconBase}${icon}.svg")`}
+      >
+        <span class="install-icons__tile" aria-hidden="true">
+          <span class="install-icons__mark"></span>
+        </span>
+        <span class="install-icons__label" aria-hidden="true">{name}</span>
+      </a>
+    </li>
+  ))}
+</ul>
