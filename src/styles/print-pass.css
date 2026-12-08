@@ -1,0 +1,57 @@
+:is(.covers, .workbench, .install-section, .product-details) { position: relative; }
+.ink-band { position: absolute; inset: auto 0 .1rem; width: 100%; height: clamp(1.8rem, 3vw, 3rem); pointer-events: none; }
+.covers > .ink-band { inset: 100% 0 auto; height: clamp(2.15rem, 4.5vw, 4.5rem); }
+.product-details > .ink-band { top: 100%; }
+.workbench > .ink-band { filter: brightness(.58) saturate(1.3); }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { scroll-behavior: smooth; }
+  /* The impression travels across the prints, then across the workspace and install list. */
+  .collection-intro.motion-in-view h1,
+  .motion-in-view:is(.bench-heading, .product-details) h2,
+  .install-section h2.motion-in-view { animation: ink-register 720ms cubic-bezier(.2,.7,.22,1) both; }
+  .cover-print::before,
+  .cover-print::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--plate-art) center top / cover no-repeat;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .cover.motion-in-view .cover-print::after { animation: print-pull 920ms cubic-bezier(.15,.64,.22,1) both; }
+  .cover:nth-child(2) .cover-print::after { animation-delay: 120ms; }
+  .cover:nth-child(3) .cover-print::after { animation-delay: 240ms; }
+  .cover:is(:hover,:focus-visible) .cover-print::before { animation: print-inspect 580ms ease-out both; }
+  .cover-print h2 { position: relative; z-index: 1; }
+  .workspace.motion-in-view .app-tabs,
+  .motion-in-view .workspace-screen:not([hidden]) .file-title,
+  .install-links li.motion-in-view a,
+  .site-footer.motion-in-view a { animation: proof-register 520ms cubic-bezier(.2,.7,.22,1) both; }
+  .install-links li:nth-child(even) a { animation-delay: 85ms; }
+  .install-links a:is(:hover,:focus-visible) .port-icon { transform: rotate(-7deg); }
+  .cover.motion-in-view .cover-inks { transform-origin: left; animation: ink-bars 620ms cubic-bezier(.2,.8,.2,1) both; }
+
+  .install-links a > :last-child { transition: transform 220ms ease-out; }
+  .install-links a:is(:hover,:focus-visible) > :last-child { transform: translate(2px,-2px); }
+}
+@keyframes ink-register {
+  0% { transform: translateX(-.032em); text-shadow: -.065em .018em #db8978, .075em -.016em #68bdae; }
+  62% { text-shadow: -.014em 0 #db8978, .018em 0 #68bdae; }
+  100% { transform: none; text-shadow: 0 0 transparent; }
+}
+@keyframes print-pull {
+  0% { clip-path: inset(0 0 0 0); transform: translate(-7px,3px); opacity: .86; }
+  60% { opacity: .7; }
+  100% { clip-path: inset(0 0 0 100%); transform: translate(0); opacity: 0; }
+}
+@keyframes print-inspect {
+  from { clip-path: inset(14% 0 8%); opacity: .8; transform: translate(5px,-2px); }
+  to { clip-path: inset(14% 0 8%); opacity: 0; transform: translate(0); }
+}
+@keyframes proof-register { from { opacity: .45; translate: -6px 0; } to { opacity: 1; translate: 0; } }
+@keyframes ink-bars { from { transform: scaleX(.35); } to { transform: scaleX(1); } }
+@media (max-width: 600px) {
+  .cover-print::before, .cover-print::after { left: 34%; background-position: center 52%; mask-image: linear-gradient(90deg, transparent, #000 29%); }
+}

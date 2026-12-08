@@ -1,0 +1,10 @@
+<aside class="cursor-tools" aria-label="Cursor preview" hidden>
+  <strong>Cursor preview</strong>
+  <label><input type="checkbox" data-follow-ink /> Follow pointer</label>
+</aside>
+
+<script>
+  import { startPaperCursor } from '../scripts/paper-cursor';
+
+  startPaperCursor(new URL(location.href).searchParams.get('cursor') === 'proof');
+</script>
