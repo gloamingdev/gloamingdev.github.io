@@ -1,21 +1,14 @@
 ---
 import type { AppPort } from '../data/products';
-
-interface Props {
-  ports: readonly AppPort[];
-}
-
+interface Props { ports: readonly AppPort[] }
 const { ports } = Astro.props;
+const base = import.meta.env.BASE_URL;
 ---
-
 <ul class="install-links" role="list">
-  {ports.map((port) => (
-    <li>
-      <a href={port.installUrl} aria-label={`Installation instructions for ${port.name}`}>
-        <span class="install-links__name">{port.name}</span>
-        <span class="install-links__description">{port.description}</span>
-        <span class="install-links__action" aria-hidden="true">Install</span>
-      </a>
-    </li>
-  ))}
+  {ports.map(port => <li><a href={port.installUrl} aria-label={`Install Gloaming for ${port.name}`}>
+    <span class="port-icon" style={`--icon:url('${base}icons/${port.icon}.svg')`} aria-hidden="true"></span>
+    <span class="port-name">{port.name}</span>
+    <span class="port-detail">{port.description}</span>
+    <span aria-hidden="true">↗</span>
+  </a></li>)}
 </ul>

@@ -1,0 +1,24 @@
+---
+import { variants } from '../data/theme';
+import palette from '../data/palette.json';
+const base = import.meta.env.BASE_URL;
+---
+
+<div class="covers" aria-label="Choose a palette">
+  {variants.map(({ id, name }) => {
+    const syntax = palette.variants[id].syntax;
+    const inks = [syntax.keyword.fg, syntax.variable.fg, syntax.method.fg, syntax.operator.fg, syntax.enum.fg];
+    return (
+      <a class={`cover cover--${id}`} data-cover={id} href={`${base}?palette=${id}#theme`} aria-label={`Preview ${name}`}>
+        <div class="cover-print">
+          <img src={`${base}art/${id}.webp`} alt="" width="960" height="1200" />
+          <h2>{name}</h2>
+        </div>
+        <div class="cover-foot">
+          <span class="cover-inks" aria-hidden="true">{inks.map(ink => <i style={`background:${ink}`}></i>)}</span>
+          <span class="open-cover">Preview <span aria-hidden="true">↘</span></span>
+        </div>
+      </a>
+    );
+  })}
+</div>

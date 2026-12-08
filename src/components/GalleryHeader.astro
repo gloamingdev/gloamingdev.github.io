@@ -1,0 +1,14 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+
+<header class="masthead shell">
+  <a class="brand" href={base} aria-label="Gloaming home">
+    <span class="eclipse" aria-hidden="true"></span><span>Gloaming</span>
+  </a>
+  <nav aria-label="Main navigation">
+    <a href={`${base}#theme`}>Preview</a>
+    <a href={`${base}#install`}>Install</a>
+    <a href="https://github.com/gloamingdev">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>

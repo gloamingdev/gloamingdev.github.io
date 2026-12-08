@@ -1,56 +1,26 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import GitHubLink from '../../components/GitHubLink.astro';
+import GalleryHeader from '../../components/GalleryHeader.astro';
+import PaletteCovers from '../../components/PaletteCovers.astro';
 import InstallLinks from '../../components/InstallLinks.astro';
 import { products, type Product } from '../../data/products';
 
 export function getStaticPaths() {
-  return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+  return products.map(product => ({ params: { slug: product.slug }, props: { product } }));
 }
-
 const { product } = Astro.props as { product: Product };
-const base = import.meta.env.BASE_URL;
-const isTheme = product.slug === 'gloaming-theme';
 ---
 
 <SiteLayout title={`${product.name} · Gloaming`} description={product.description}>
-  <header class="masthead masthead--local">
-    <div class="shell masthead__inner">
-      <a class="brand" href={base}><span class="mark" aria-hidden="true"></span>gloaming</a>
-      <GitHubLink />
-    </div>
-  </header>
-
-  <main id="main" tabindex="-1" class="product-page">
-    <section class="product-intro" aria-labelledby="product-title">
-      <img src={`${base}art/bridge-medium.webp`} alt="" width="1180" height="664" fetchpriority="high" />
-      <div class="shell product-intro__copy">
-        <h1 id="product-title">{product.name}</h1>
-        <p>{product.description}</p>
-        {isTheme && <a class="button button--outline" href={`${base}#theme`}>Try the theme</a>}
-      </div>
-    </section>
-
-    {product.details && (
-      <section class="shell product-content" aria-labelledby="product-details">
-        <h2 id="product-details">{product.details.title}</h2>
-        <p class="product-content__description">{product.details.description}</p>
-        <dl class="product-details">
-          {product.details.items.map((detail) => (
-            <div>
-              <dt>{detail.title}</dt>
-              <dd>{detail.description}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-    )}
-
-    {product.ports && (
-      <section class="shell product-content" aria-labelledby="product-install">
-        <h2 id="product-install">Install</h2>
-        <InstallLinks ports={product.ports} />
-      </section>
-    )}
+  <GalleryHeader />
+  <main id="main" tabindex="-1" class="shell product-page">
+    <div class="collection-intro"><h1>{product.name}</h1><p>{product.description}</p></div>
+    {product.slug === 'gloaming-theme' && <PaletteCovers />}
+    {product.details && <section class="product-details">
+      <h2>{product.details.title}</h2>
+      <p>{product.details.description}</p>
+      <dl>{product.details.items.map(item => <div><dt>{item.title}</dt><dd>{item.description}</dd></div>)}</dl>
+    </section>}
+    {product.ports && <section class="install-section"><h2>Install Gloaming</h2><InstallLinks ports={product.ports} /></section>}
   </main>
 </SiteLayout>

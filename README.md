@@ -15,6 +15,6 @@ Pushes to `main` build and publish the site at [gloamingdev.github.io](https://g
 
 The site builds from its checked-in palette snapshot. With the site and palette checkouts next to each other, run `npm run sync:palette` to refresh it from `../palette/palette.json`, or `npm run sync:palette -- --check` to check for drift.
 
-The agent preview replays a local, scripted sequence. The bridge art was supplied with the design brief. The Rust file icon comes from the [Rust project](https://github.com/rust-lang/www.rust-lang.org/blob/main/static/images/rust-logo-blk.svg) under CC BY 4.0. Gloaming's syntax palettes are based on [Dekirisu's Rust Themes](https://github.com/dekirisu/vscode-rust-themes).
+The palette covers open a local preview of syntax highlighting, terminal output, and a code diff. The illustrations were generated with ImageGen. Gloaming's syntax palettes are based on [Dekirisu's Rust Themes](https://github.com/dekirisu/vscode-rust-themes).
 
 The app and GitHub marks come from [Simple Icons](https://github.com/simple-icons/simple-icons). The T3 mark comes from [T3 Code's artwork](https://github.com/pingdotgg/t3code/blob/main/assets/prod/logo.svg).
