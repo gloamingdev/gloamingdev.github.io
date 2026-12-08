@@ -1,25 +1,42 @@
 import palette from './palette.json';
 
+type Role = keyof typeof palette.variants.dawn.syntax;
+type Note = string | { text: string; roles: Role[] };
+
 export const variants = [
-  { id: 'dawn', name: 'Dawn' },
-  { id: 'rainbow', name: 'Rainbow' },
-  { id: 'entropy', name: 'Entropy' },
-] as const;
+  {
+    id: 'dawn', name: 'Dawn', cue: 'enum',
+    notes: [{ text: 'Gold keywords', roles: ['keyword', 'keyword_type', 'keyword_function'] }, ', ',
+      { text: 'cyan types', roles: ['struct', 'enum'] }, ', and ', { text: 'bold definitions', roles: ['fun'] }, '.'],
+  },
+  {
+    id: 'rainbow', name: 'Rainbow', cue: 'parameter',
+    notes: [{ text: 'Teal keywords', roles: ['keyword', 'keyword_type', 'keyword_function', 'control'] }, ' and distinct colors for ',
+      { text: 'variables', roles: ['variable'] }, ', ', { text: 'fields', roles: ['property'] }, ', and ',
+      { text: 'parameters', roles: ['parameter'] }, '.'],
+  },
+  {
+    id: 'entropy', name: 'Entropy', cue: 'fun',
+    notes: [{ text: 'Blue keywords', roles: ['keyword'] }, ', ', { text: 'pink operators', roles: ['operator'] }, ', ',
+      { text: 'red types', roles: ['enum', 'struct'] }, ', and ', { text: 'italic functions', roles: ['fun'] }, '.'],
+  },
+] as const satisfies readonly { id: string; name: string; cue: Role; notes: Note[] }[];
 
 export type Variant = typeof variants[number]['id'];
 export type Appearance = 'dark' | 'light';
 
 // Keep the same short program in every palette so its syntax colors can be compared.
-const rust = `[keyword_type|enum] [enum|Light] { [enum_member|Dawn], [enum_member|Dusk] }
+const rust = `[keyword_type|struct] [struct|Sky] { [property|light]: [enum|Light] }
+[keyword_type|enum] [enum|Light] { [enum_member|Dawn], [enum_member|Dusk] }
 
-[keyword_function|fn] [fun|glow]([parameter|light]: [enum|Light]) -> [type_builtin|u8] {
+[keyword_function|fn] [fun|glow]([parameter|sky]: [struct|Sky]) -> [type_builtin|u8] {
+    [keyword|let] [variable|light] [operator|=] [parameter|sky].[property|light];
     [control|match] [variable|light] {
         [enum|Light]::[enum_member|Dawn] [operator|=>] [number|80],
         [enum|Light]::[enum_member|Dusk] [operator|=>] [number|24],
     }
 }`;
 
-type Role = keyof typeof palette.variants.dawn.syntax;
 export interface Token {
   text: string;
   role?: Role;

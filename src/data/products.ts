@@ -1,3 +1,5 @@
+import { variants } from './theme';
+
 export interface AppPort {
   name: string;
   icon: string;
@@ -24,11 +26,10 @@ export const gloamingTheme = {
   details: {
     title: 'Three palettes.',
     description: 'Each comes in light and dark.',
-    items: [
-      { title: 'Dawn', description: 'Gold keywords, cyan types, and bold definitions.' },
-      { title: 'Rainbow', description: 'Teal keywords and distinct colors for variables, fields, and parameters.' },
-      { title: 'Entropy', description: 'Blue keywords, pink operators, red types, and italic functions.' },
-    ],
+    items: variants.map(({ name, notes }) => ({
+      title: name,
+      description: notes.map(note => typeof note === 'string' ? note : note.text).join(''),
+    })),
   },
   ports: [
     {

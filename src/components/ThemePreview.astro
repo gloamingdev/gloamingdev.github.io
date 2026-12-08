@@ -11,12 +11,21 @@ const base = import.meta.env.BASE_URL;
 <section class="workbench" id="theme" tabindex="-1" aria-labelledby="preview-title">
   <div class="shell bench-layout">
     <div class="bench-controls">
-      <h2 id="preview-title">On screen</h2>
-      <div class="variant-options" role="group" aria-label="Palette">
-        {variants.map(({ id, name }) => <button type="button" data-variant={id} aria-pressed={id === 'dawn'}>{name}</button>)}
+      <div class="bench-heading">
+        <div class="bench-print" aria-hidden="true">
+          {variants.map(({ id }) => <img data-thumb={id} src={`${base}art/${id}.webp`} alt="" width="96" height="98" hidden={id !== 'dawn'} />)}
+        </div>
+        <h2 id="preview-title">On screen</h2>
       </div>
-      {gloamingTheme.details.items.map(({ title, description }, i) =>
-        <p class="palette-note" data-note={title.toLowerCase()} hidden={i !== 0}>{description}</p>)}
+      <div class="variant-options" role="group" aria-label="Palette">
+        {variants.map(({ id, name, cue }) => <button data-cue={cue} type="button" data-variant={id} aria-pressed={id === 'dawn'}>{name}</button>)}
+      </div>
+      <div class="palette-notes">
+        {variants.map(({ id, notes }) => <p class="palette-note" data-note={id} inert={id !== 'dawn'}>
+          {notes.map(note => typeof note === 'string' ? note :
+            <button type="button" class="syntax-note" data-roles={note.roles.join(' ')} aria-controls="rust-sample" aria-pressed="false">{note.text}</button>)}
+        </p>)}
+      </div>
       <div class="mode-options" role="group" aria-label="Appearance">
         <button type="button" data-mode="dark" aria-pressed="true"><span aria-hidden="true">◐</span> Dark</button>
         <button type="button" data-mode="light" aria-pressed="false"><span aria-hidden="true">☼</span> Light</button>
@@ -30,7 +39,7 @@ const base = import.meta.env.BASE_URL;
       </div>
       <div class="workspace-screen" data-screen="neovim">
         <div class="file-title">src/light.rs</div>
-        <pre class="rust-code" aria-label="Rust code sample"><code>{rustLines.map((tokens, n) => <span class="code-line"><span class="line-number" aria-hidden="true">{n+1}</span><span><RustTokens tokens={tokens} /></span></span>)}</code></pre>
+        <pre id="rust-sample" class="rust-code" aria-label="Rust code sample"><code>{rustLines.map((tokens, n) => <span class="code-line"><span class="line-number" aria-hidden="true">{n+1}</span><span><RustTokens tokens={tokens} /></span></span>)}</code></pre>
       </div>
       <div class="workspace-screen" data-screen="ghostty" hidden>
         <div class="file-title">~/gloaming</div>
