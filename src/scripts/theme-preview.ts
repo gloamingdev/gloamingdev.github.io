@@ -1,4 +1,6 @@
-import { openCover } from './cover-transition';
+import { attachSpecimen } from './specimen';
+import type { PaletteId } from './print-sheet';
+import { moveCover } from './cover-transition';
 import { attachSyntaxNotes } from './syntax-notes';
 
 const section = document.querySelector<HTMLElement>('.workbench');
@@ -14,6 +16,8 @@ if (section) {
   const screens = section.querySelectorAll<HTMLElement>('[data-screen]');
   const installs = section.querySelectorAll<HTMLAnchorElement>('[data-install]');
   const status = section.querySelector<HTMLElement>('[data-status]')!;
+  const updateSpecimen = attachSpecimen(section, () => inspector.reset(app === 'neovim'));
+  const returnLink = section.querySelector<HTMLAnchorElement>('.bench-print')!;
   let mode = 'dark';
   let app = 'neovim';
 
@@ -33,6 +37,9 @@ if (section) {
     for (const screen of screens) screen.hidden = screen.dataset.screen !== app;
     for (const link of installs) link.hidden = link.dataset.install !== app;
     if (showCue && paletteChanged && app === 'neovim') inspector.cue(choice.dataset.cue!);
+    returnLink.href = '#cover-' + variant;
+    returnLink.setAttribute('aria-label', 'Return to the ' + choice.textContent + ' cover');
+    updateSpecimen(workspace.dataset.palette as PaletteId);
     status.textContent = choice.textContent + ' · ' + (mode === 'dark' ? 'Dark' : 'Light');
   }
 
@@ -42,7 +49,7 @@ if (section) {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       const thumbnail = Array.from(thumbs).find(thumb => thumb.dataset.thumb === link.dataset.cover)!;
-      openCover(link, thumbnail, () => {
+      moveCover(link.querySelector('img')!, thumbnail, () => {
         history.pushState(null, '', link.href);
         render();
         section.focus({ preventScroll: true });
@@ -51,9 +58,22 @@ if (section) {
     });
   }
 
+  returnLink.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const cover = document.querySelector<HTMLAnchorElement>(returnLink.hash);
+    const thumb = Array.from(thumbs).find(image => !image.hidden);
+    if (!cover || !thumb) return;
+    event.preventDefault();
+    moveCover(thumb, cover.querySelector('img')!, () => {
+      history.pushState(null, '', returnLink.href);
+      cover.focus({ preventScroll: true });
+      cover.scrollIntoView({ block: 'center', behavior: 'instant' });
+    });
+  });
+
   section.addEventListener('click', event => {
     const button = event.target instanceof Element ? event.target.closest('button') : null;
-    if (!button || button.hasAttribute('data-roles')) return;
+    if (!button?.matches('[data-variant], [data-mode], [data-app]')) return;
     if (button.dataset.variant) {
       const url = new URL(location.href);
       url.searchParams.set('palette', button.dataset.variant);

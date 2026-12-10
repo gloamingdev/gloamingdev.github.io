@@ -1,6 +1,7 @@
 ---
 import { variants, rustLines, themeCss } from '../data/theme';
 import { gloamingTheme } from '../data/products';
+import PrintStudio from './PrintStudio.astro';
 import RustTokens from './RustTokens.astro';
 import '../styles/theme-preview.css';
 
@@ -12,9 +13,9 @@ const base = import.meta.env.BASE_URL;
   <div class="shell bench-layout">
     <div class="bench-controls">
       <div class="bench-heading">
-        <div class="bench-print" aria-hidden="true">
+        <a class="bench-print" href="#cover-dawn" aria-label="Return to the Dawn cover" title="Return to the gallery">
           {variants.map(({ id }) => <img data-thumb={id} src={`${base}art/${id}.webp`} alt="" width="96" height="98" hidden={id !== 'dawn'} />)}
-        </div>
+        </a>
         <h2 id="preview-title">On screen</h2>
       </div>
       <div class="variant-options" role="group" aria-label="Palette">
@@ -38,8 +39,35 @@ const base = import.meta.env.BASE_URL;
         </button>)}
       </div>
       <div class="workspace-screen" data-screen="neovim">
-        <div class="file-title">src/light.rs</div>
-        <pre id="rust-sample" class="rust-code" aria-label="Rust code sample"><code>{rustLines.map((tokens, n) => <span class="code-line"><span class="line-number" aria-hidden="true">{n+1}</span><span><RustTokens tokens={tokens} /></span></span>)}</code></pre>
+        <div class="sample-tools">
+          <span class="file-title" data-file>src/light.rs</span>
+          <button type="button" data-edit aria-expanded="false" aria-controls="snippet-form">Edit snippet</button>
+          <button type="button" data-compare aria-pressed="false">Compare palettes</button>
+        </div>
+        <form id="snippet-form" class="snippet-form" hidden>
+          <label>Language
+            <select name="language"><option value="rust">Rust</option><option value="javascript">JavaScript</option><option value="python">Python</option><option value="plain">Plain text</option></select>
+          </label>
+          <label>Your snippet
+            <textarea name="source" rows="7" spellcheck="false" aria-describedby="snippet-hint snippet-error"></textarea>
+          </label>
+          <p id="snippet-hint">Up to 16 lines and 80 columns per line. Your code stays in this tab.</p>
+          <p id="snippet-error" role="alert" hidden></p>
+          <div><button type="submit">Use snippet</button><button type="button" data-reset>Restore sample</button><button type="button" data-cancel>Cancel</button></div>
+        </form>
+        <div class="compare-bar" hidden>
+          <span data-comparison-label></span><button type="button" data-flip>Show pinned</button>
+        </div>
+        <div class="sample-pair">
+          <div class="pinned-sample sample-pane" hidden>
+            <p class="pane-label" data-pinned-label></p>
+            <pre class="rust-code" tabindex="0" aria-label="Pinned palette code"><code></code></pre>
+          </div>
+          <div class="current-sample sample-pane">
+            <p class="pane-label" data-current-label hidden></p>
+            <pre id="rust-sample" class="rust-code" tabindex="0" aria-label="Current palette code"><code>{rustLines.map((tokens, n) => <span class="code-line"><span class="line-number" aria-hidden="true">{n+1}</span><span><RustTokens tokens={tokens} /></span></span>)}</code></pre>
+          </div>
+        </div>
       </div>
       <div class="workspace-screen" data-screen="ghostty" hidden>
         <div class="file-title">~/gloaming</div>
@@ -63,6 +91,7 @@ test result: <b>ok.</b> 2 passed</code></pre>
       </div>
     </div>
   </div>
+  <PrintStudio />
 </section>
 <script>
   import '../scripts/theme-preview';

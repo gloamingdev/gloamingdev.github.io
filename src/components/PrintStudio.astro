@@ -1,0 +1,16 @@
+---
+import '../styles/print-studio.css';
+---
+<section class="shell print-studio" aria-labelledby="print-heading" id="print">
+  <div class="print-intro">
+    <h2 id="print-heading">Print room</h2>
+    <p>Your cover and code, together in a landscape poster.</p>
+    <div class="print-actions">
+      <button type="button" data-pull disabled>Pull a print</button>
+      <a data-download hidden>Save PNG ↓</a>
+    </div>
+    <button type="button" class="print-edit" data-edit-print>Edit snippet</button>
+    <p class="print-feedback" role="status" data-print-status></p>
+  </div>
+  <div class="print-sheet"><canvas width="1920" height="1080" role="img" aria-label="Gloaming code print"></canvas></div>
+</section>

@@ -35,6 +35,8 @@ const { title, description } = Astro.props;
     <slot />
     <script>
       import '../scripts/print-pass';
+      import { startStudies } from '../scripts/glitch-studies';
+      startStudies();
     </script>
   </body>
 </html>

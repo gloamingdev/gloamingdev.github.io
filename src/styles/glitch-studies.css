@@ -1,0 +1,138 @@
+.signal-plate, .signal-plate i { position: absolute; inset: 0; pointer-events: none; }
+.signal-plate { overflow: hidden; z-index: 0; }
+.signal-plate i { background: var(--plate-art) center top / cover no-repeat; }
+[data-glitch] .cover-print h2 { position: relative; z-index: 1; }
+[data-glitch] :is(.masthead,.workspace,.print-sheet,.install-section h2,.site-footer,.product-details h2) { position: relative; }
+.signal-edge { position: absolute; pointer-events: none; height: 3px; inset: auto 0 0; overflow: hidden; }
+.install-section h2 .signal-edge, .product-details h2 .signal-edge { max-width: 3em; bottom: -.2em; }
+.signal-edge::after { content: ''; position: absolute; inset: 0; transform-origin: left; }
+.cover:nth-child(2) { --phase: -1.7s; }
+.cover:nth-child(3) { --phase: -3.3s; }
+
+/* A pair of displaced scan rows borrows the actual pixels at that height. */
+[data-glitch="channel"] .signal-plate i { clip-path: inset(39% 0 55%); animation: channel-tear 5.8s linear var(--phase, 0s) infinite; }
+[data-glitch="channel"] .signal-plate i:first-child { filter: sepia(.48) saturate(1.8) hue-rotate(116deg); }
+[data-glitch="channel"] .signal-plate i:nth-child(2) { filter: sepia(.55) saturate(1.8) hue-rotate(276deg); animation-direction: reverse; }
+[data-glitch="channel"] .signal-plate i:last-child { display: none; }
+[data-glitch="channel"] .signal-edge::after {
+  background: linear-gradient(90deg, transparent 0 36%, #70ddce 36% 40%, #df9bbe 40% 43%, transparent 43% 70%, #8ba9df 70% 75%, transparent 75%);
+  animation: channel-edge 4s steps(10,end) infinite alternate;
+}
+@keyframes channel-tear {
+  0%,100% { clip-path: inset(26% 0 71%); transform: translateX(-4px); opacity: .5; }
+  28% { clip-path: inset(26% 0 71%); transform: translateX(6px); opacity: .8; }
+  29%,52% { clip-path: inset(63% 0 31%); transform: translateX(-8px); opacity: .85; }
+  54%,75% { clip-path: inset(67% 0 31%); transform: translateX(5px); opacity: .65; }
+  78% { clip-path: inset(40% 0 55%); transform: translateX(-5px); opacity: .6; }
+}
+@keyframes channel-edge { from { transform: translateX(-28%); } to { transform: translateX(22%); } }
+
+/* A slowly rolling phosphor band resolves into a fine line screen. */
+[data-glitch="raster"] .signal-plate i { display: none; }
+[data-glitch="raster"] .signal-plate i:first-child {
+  display: block; inset: -36% 0 auto; height: 36%;
+  background: repeating-linear-gradient(0deg, #102b3599 0 1px, transparent 1px 4px),
+    linear-gradient(0deg, #a5ffcf99, #56e5bd38 12%, transparent);
+  border-bottom: 1px solid #d5ffde; opacity: .78;
+  animation: raster-read 5.4s linear var(--phase, -1s) infinite;
+}
+[data-glitch="raster"] .signal-edge::after {
+  background: linear-gradient(90deg, transparent 0 20%, #62cba4 75%, #d7faac 98%, transparent);
+  width: 25%; animation: raster-edge 5.4s linear infinite;
+}
+@keyframes raster-read { to { transform: translateY(380%); } }
+@keyframes raster-edge { from { transform: translateX(-100%); } to { transform: translateX(400%); } }
+
+/* Little rectangular image fragments trade places; the underlying print stays legible. */
+[data-glitch="tiles"] .signal-plate i {
+  clip-path: polygon(12% 64%,27% 64%,27% 72%,12% 72%); filter: saturate(1.45) contrast(1.12);
+  animation: tile-offset 6.7s linear var(--phase, 0s) infinite;
+}
+[data-glitch="tiles"] .signal-plate i:nth-child(2) { clip-path: inset(30% 15% 55% 62%); animation-direction: reverse; filter: saturate(.35); }
+[data-glitch="tiles"] .signal-plate i:nth-child(3) { clip-path: inset(78% 35% 14% 44%); animation-duration: 5.1s; filter: hue-rotate(23deg); }
+[data-glitch="tiles"] .signal-edge::after {
+  background: repeating-linear-gradient(90deg,#e0a865 0 10px, transparent 10px 14px,#84b9af 14px 19px,transparent 19px 29px);
+  width: 6.5rem; animation: tile-edge 8s steps(12,end) infinite alternate;
+}
+@keyframes tile-offset {
+  0%,100% { transform: translate(0,0); }
+  18%,38% { transform: translate(12px,-6px); }
+  40%,63% { transform: translate(-8px,8px); }
+  67%,86% { transform: translate(5px,4px); }
+}
+@keyframes tile-edge { from { left: 0; } to { left: calc(100% - 6.5rem); } }
+
+[data-glitch-stopped] .signal-plate i, [data-glitch-stopped] .signal-edge::after,
+[data-glitch] :not(.signal-visible) > .signal-plate i, [data-glitch] :not(.signal-visible) > .signal-edge::after { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  [data-glitch] .signal-plate i, [data-glitch] .signal-edge::after { animation: none !important; }
+  [data-glitch="raster"] .signal-plate i:first-child { transform: translateY(165%); }
+}
+@media (max-width: 600px) {
+  .signal-plate { left: 34%; mask-image: linear-gradient(90deg,transparent,#000 29%); }
+  .signal-plate i { background-position: center 52%; }
+}
+
+/* Tile Relay alternates short bursts in the art with a slower, continuous
+   signal in the page margins. The CSS layers never enter the exported canvas. */
+.relay-mosaic, .relay-rail { display: none; pointer-events: none; }
+[data-glitch="relay"] { --relay-period: 8s; --relay-ink: #8ddbd0; --relay-tip: #e7b97a; }
+[data-glitch="relay"]:has(.workspace[data-palette^="entropy"]) { --relay-ink: #b39ade; --relay-tip: #f29bc1; }
+[data-glitch="relay"]:has(.workspace[data-palette^="rainbow"]) { --relay-ink: #74ddc0; --relay-tip: #eca3d6; }
+[data-glitch="relay"] .signal-plate { display: none; }
+[data-glitch="relay"] .relay-mosaic { display: block; position: absolute; inset: 0; overflow: hidden; z-index: 0; }
+.relay-mosaic i {
+  position: absolute; inset: 0; background: var(--plate-art) center top / cover no-repeat;
+  clip-path: inset(var(--cut)); animation: relay-piece var(--relay-period) cubic-bezier(.25,.72,.28,1) infinite;
+  animation-delay: calc(var(--phase, -.7s) + var(--lag) - 8s);
+}
+.relay-mosaic i::after {
+  content: ''; position: absolute; inset: var(--cut); border-top: 1px solid #f5ebc9; border-left: 1px solid #182c37;
+  animation: relay-rim var(--relay-period) linear infinite; animation-delay: inherit;
+}
+.relay-mosaic i:nth-child(3n+2) { filter: saturate(.55); }
+.relay-mosaic i:nth-child(3n) { filter: hue-rotate(25deg); }
+@keyframes relay-piece {
+  0%, 46%, 100% { transform: translate(0,0); opacity: 0; }
+  5% { opacity: 1; transform: translate(0,0); }
+  12%, 22% { opacity: 1; transform: translate(var(--dx),0); }
+  26%, 32% { opacity: 1; transform: translate(var(--dx),var(--dy)); }
+  42% { opacity: 1; transform: translate(0,0); }
+}
+@keyframes relay-rim { 0%, 7%, 44%, 100% { opacity: 0; } 14%, 30% { opacity: .65; } }
+[data-glitch="relay"] .relay-rail {
+  display: block; position: fixed; z-index: 3; top: 13%; height: 78%; width: clamp(9px, 1.65vw, 27px);
+  overflow: hidden; mask-image: linear-gradient(transparent,black 6% 94%,transparent);
+}
+.rail-left { left: clamp(2px,1.3vw,20px); }
+.rail-right { right: clamp(2px,1.3vw,20px); transform: rotate(180deg); }
+.relay-rail path { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: bevel; }
+.relay-trace { stroke: #92879c; stroke-width: 1; opacity: .4; }
+.relay-tail, .relay-head { animation: relay-travel var(--relay-period) linear infinite; }
+.relay-tail { stroke: var(--relay-ink); stroke-width: 2; stroke-dasharray: 9 91; opacity: .82; }
+.relay-head { stroke: var(--relay-tip); stroke-width: 3; stroke-dasharray: 1.15 98.85; }
+.rail-right .relay-tail, .rail-right .relay-head { animation-delay: -4s; }
+@keyframes relay-travel { from { stroke-dashoffset: 9; } to { stroke-dashoffset: -91; } }
+.relay-head { animation-name: relay-lead; }
+@keyframes relay-lead { from { stroke-dashoffset: 1.15; } to { stroke-dashoffset: -98.85; } }
+[data-glitch="relay"] .signal-edge::after {
+  width: 18%; background: linear-gradient(90deg, transparent, var(--relay-ink) 74%, var(--relay-tip) 95%, transparent);
+  animation: relay-handoff var(--relay-period) linear infinite;
+}
+@keyframes relay-handoff { from { transform: translateX(-100%); } to { transform: translateX(560%); } }
+[data-glitch-stopped] .relay-mosaic i, [data-glitch-stopped] .relay-rail path,
+.cover-print:not(.signal-visible) .relay-mosaic i { animation-play-state: paused; }
+[data-glitch-stopped] .relay-mosaic i::after,
+.cover-print:not(.signal-visible) .relay-mosaic i::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .relay-mosaic i, .relay-mosaic i::after, .relay-rail path { animation: none; }
+  .relay-mosaic i::after { opacity: .15; }
+}
+@media (max-width: 600px) {
+  [data-glitch="relay"] .relay-mosaic { left: 34%; mask-image: linear-gradient(90deg,transparent,#000 29%); }
+  .relay-mosaic i { background-position: center 52%; }
+  .rail-left { left: 2px; } .rail-right { right: 2px; }
+}
+@media print {
+  .relay-mosaic, .relay-rail, .signal-edge, .signal-plate { display: none !important; }
+}

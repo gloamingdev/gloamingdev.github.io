@@ -16,6 +16,10 @@
     "@fontsource-variable/instrument-sans": "^5.2.8",
     "@fontsource/ibm-plex-mono": "^5.2.7",
     "@fontsource/instrument-serif": "^5.2.7",
-    "astro": "7.4.14"
+    "astro": "7.4.14",
+    "prismjs": "1.30.0"
+  },
+  "devDependencies": {
+    "@types/prismjs": "^1.26.6"
   }
 }

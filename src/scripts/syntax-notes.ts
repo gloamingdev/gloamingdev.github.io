@@ -1,6 +1,6 @@
 export function attachSyntaxNotes(section: HTMLElement) {
   const buttons = section.querySelectorAll<HTMLButtonElement>('[data-roles]');
-  const tokens = section.querySelectorAll<HTMLElement>('[data-role]');
+  const tokens = () => section.querySelectorAll<HTMLElement>('#rust-sample [data-role]');
   let hovered: HTMLButtonElement | null = null;
   let focused: HTMLButtonElement | null = null;
   let pinned: HTMLButtonElement | null = null;
@@ -13,7 +13,7 @@ export function attachSyntaxNotes(section: HTMLElement) {
       button.setAttribute('aria-pressed', String(button === pinned));
       button.classList.toggle('is-inspected', button === active);
     }
-    for (const token of tokens) {
+    for (const token of tokens()) {
       token.classList.toggle('is-inspected', roles?.includes(token.dataset.role!) ?? false);
     }
   }
@@ -58,11 +58,14 @@ export function attachSyntaxNotes(section: HTMLElement) {
   return {
     reset(available: boolean) {
       clear();
-      for (const button of buttons) button.disabled = !available;
+      const used = new Set(Array.from(tokens(), token => token.dataset.role));
+      for (const button of buttons) {
+        button.disabled = !available || !button.dataset.roles?.split(' ').some(role => used.has(role));
+      }
     },
     cue(role: string) {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      for (const token of tokens) {
+      for (const token of tokens()) {
         if (token.dataset.role !== role) continue;
         cues.push(token.animate([
           { backgroundColor: 'transparent' },

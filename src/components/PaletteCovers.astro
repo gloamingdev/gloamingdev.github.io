@@ -10,7 +10,7 @@ const base = import.meta.env.BASE_URL;
     const syntax = palette.variants[id].syntax;
     const inks = [syntax.keyword.fg, syntax.variable.fg, syntax.method.fg, syntax.operator.fg, syntax.enum.fg];
     return (
-      <a class={`cover cover--${id}`} data-cover={id} href={`${base}?palette=${id}#theme`} aria-label={`Preview ${name}`}>
+      <a id={`cover-${id}`} class={`cover cover--${id}`} data-cover={id} href={`${base}?palette=${id}#theme`} aria-label={`Preview ${name}`}>
         <div class="cover-print" style={`--plate-art:url("${art}")`}>
           <img src={art} alt="" width="960" height="1200" />
           <h2>{name}</h2>

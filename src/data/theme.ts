@@ -1,6 +1,6 @@
 import palette from './palette.json';
 
-type Role = keyof typeof palette.variants.dawn.syntax;
+export type Role = keyof typeof palette.variants.dawn.syntax;
 type Note = string | { text: string; roles: Role[] };
 
 export const variants = [
@@ -42,6 +42,10 @@ export interface Token {
   role?: Role;
 }
 
+export function tokenStyle(role: Role) {
+  return `color:var(--syntax-${role});font-weight:var(--weight-${role});font-style:var(--slant-${role});text-decoration:var(--decoration-${role})`;
+}
+
 function tokenize(line: string): Token[] {
   const tokens: Token[] = [];
   let offset = 0;
@@ -58,7 +62,7 @@ export const rustLines = rust.split('\n').map((line) => (
   tokenize(line.replace(/^( {4})+/, (indent) => '\t'.repeat(indent.length / 4)))
 ));
 
-const syntaxRoles = [...new Set(rustLines.flat().flatMap(token => token.role ? [token.role] : []))];
+const syntaxRoles = Object.keys(palette.variants.dawn.syntax) as Role[];
 
 export const themeCss = Object.entries(palette.variants).map(([variant, { ui, syntax, terminal }]) => {
   const colors = {
